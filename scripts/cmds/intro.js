@@ -6,9 +6,9 @@ module.exports = {
   config: {
     name: "intro",
     aliases: ["about", "botinfo"],
-    version: "1.2",
-    author: "Sumon",
-    shortDescription: "Sizuka Minamoto Introduction",
+    version: "1.3",
+    author: "Nabil",
+    shortDescription: "Brishti Introduction",
     longDescription: "Shows bot introduction with video",
     category: "info",
     guide: "{pn}intro"
@@ -17,11 +17,11 @@ module.exports = {
   onStart: async function ({ api, event }) {
 
     const intro = `╭━━━━━━━━━━━━━━━━━━╮
-🌸 𝗦𝗜𝗭𝗨𝗞𝗔 𝗠𝗜𝗡𝗔𝗠𝗢𝗧𝗢 🌸
+🌸 𝗕𝗥𝗜𝗦𝗛𝗧𝗜 🌸
 ╰━━━━━━━━━━━━━━━━━━╯
 
 💠 𝗕𝗢𝗧 𝗜𝗡𝗙𝗢
-➤ 👑 𝗡𝗔𝗠𝗘 : 𝗦𝗶𝘇𝘂𝗸𝗮 𝗠𝗶𝗻𝗮𝗺𝗼𝘁𝗼
+➤ 👑 𝗡𝗔𝗠𝗘 : 𝗕𝗿𝗶𝘀𝗵𝘁𝗶
 ➤ 🎂 𝗔𝗚𝗘 : 𝟭𝟴
 ➤ 🎓 𝗖𝗟𝗔𝗦𝗦 : 𝗜𝗻𝘁𝗲𝗿 𝟭𝘀𝘁 𝗬𝗲𝗮𝗿
 ➤ 💕 𝗥𝗘𝗟𝗔𝗧𝗜𝗢𝗡𝗦𝗛𝗜𝗣 : 𝗦𝗶𝗻𝗴𝗹𝗲
@@ -30,14 +30,13 @@ module.exports = {
 
 💗 𝗔𝗕𝗢𝗨𝗧 𝗠𝗘
 𝗛𝗲𝗹𝗹𝗼 𝗘𝘃𝗲𝗿𝘆𝗼𝗻𝗲! 👋
-𝗜 𝗔𝗠 𝗦𝗜𝗭𝗨𝗞𝗔 𝗠𝗜𝗡𝗔𝗠𝗢𝗧𝗢.
+𝗜 𝗔𝗠 𝗕𝗥𝗜𝗦𝗛𝗧𝗜.
 𝗬𝗼𝘂𝗿 𝗙𝗿𝗶𝗲𝗻𝗱𝗹𝘆 𝗠𝗲𝘀𝘀𝗲𝗻𝗴𝗲𝗿 𝗕𝗼𝘁.
 𝗛𝗲𝗿𝗲 𝗧𝗼 𝗠𝗮𝗸𝗲 𝗬𝗼𝘂𝗿 𝗚𝗿𝗼𝘂𝗽
 𝗠𝗼𝗿𝗲 𝗙𝘂𝗻 & 𝗘𝗻𝗷𝗼𝘆𝗮𝗯𝗹𝗲! 🌸
 
 ━━━━━━━━━━━━━━━━━━
-👑 𝗕𝗢𝗧 𝗠𝗔𝗗𝗘 𝗕𝗬 : 𝗔𝗛𝗠𝗘𝗗 𝗦𝗨𝗠𝗢𝗡
-📱 𝗪𝗛𝗔𝗧𝗦𝗔𝗣𝗣 : 𝟬𝟭𝟲𝟭𝟱𝟭𝟵𝟳𝟬𝟬𝟯
+👑 𝗕𝗢𝗧 𝗠𝗔𝗗𝗘 𝗕𝗬 : 𝗡𝗔𝗕𝗜𝗟
 ━━━━━━━━━━━━━━━━━━
 
 💕 𝗧𝗛𝗔𝗡𝗞𝗦 𝗙𝗢𝗥 𝗨𝗦𝗜𝗡𝗚 𝗠𝗘 💕
@@ -47,12 +46,10 @@ module.exports = {
       const cacheDir = path.join(__dirname, "cache");
       const videoPath = path.join(cacheDir, "intro.mp4");
 
-      // Create cache folder if it doesn't exist
       if (!fs.existsSync(cacheDir)) {
         fs.mkdirSync(cacheDir, { recursive: true });
       }
 
-      // Intro video
       const videoLink = "https://files.catbox.moe/jxdb6v.mp4";
 
       const res = await axios.get(videoLink, {
@@ -62,7 +59,6 @@ module.exports = {
 
       fs.writeFileSync(videoPath, Buffer.from(res.data));
 
-      // Send intro + video
       api.sendMessage(
         {
           body: intro,
@@ -85,7 +81,6 @@ module.exports = {
 
       console.log("INTRO VIDEO ERROR:", e.message);
 
-      // If video fails, send text only
       api.sendMessage(
         intro,
         event.threadID,
