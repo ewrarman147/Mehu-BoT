@@ -15,30 +15,30 @@ const VIDEOS = [
 ];
 
 const CAPTIONS = [
-    "✨ Welcome to Sizu's world — where every moment comes with a little magic. 🎀",
-    "🎀 Sizu is here! Your cute little Messenger companion is always ready. ✨",
-    "💫 A little Sizu moment to brighten your day. Keep smiling! ❤️",
-    "🌸 Meet Sizu — cute, friendly and always active. 🤖🎀",
-    "⚡ Sizu is online! Let's make every moment a little more fun. ✨",
-    "💖 Sending some Sizu vibes your way. Stay happy and keep smiling! 🎀",
-    "🌙 Just a small moment with Sizu — enjoy the vibe. ✨",
-    "🤖 Your friendly Sizu is here with another little surprise. 🎀❤️",
-    "✨ Sizu has arrived! Sit back, relax and enjoy the moment. 💕"
+    "✨ Welcome to Brishti's world — where every moment comes with a little magic. 🎀",
+    "🎀 Brishti is here! Your cute little Messenger companion is always ready. ✨",
+    "💫 A little Brishti moment to brighten your day. Keep smiling! ❤️",
+    "🌸 Meet Brishti — cute, friendly and always active. 🤖🎀",
+    "⚡ Brishti is online! Let's make every moment a little more fun. ✨",
+    "💖 Sending some Brishti vibes your way. Stay happy and keep smiling! 🎀",
+    "🌙 Just a small moment with Brishti — enjoy the vibe. ✨",
+    "🤖 Your friendly Brishti is here with another little surprise. 🎀❤️",
+    "✨ Brishti has arrived! Sit back, relax and enjoy the moment. 💕"
 ];
 
 module.exports = {
     config: {
-        name: "sizu",
-        aliases: ["sizuinfo", "sz"],
+        name: "brishti",
+        aliases: ["brishtiinfo", "br"],
         version: "3.0",
-        author: "Ahmed Sumon",
+        author: "Nabil Arman",
         countDown: 5,
         role: 0,
         shortDescription: {
-            en: "Sizu bot information with video"
+            en: "Brishti bot information with video"
         },
         longDescription: {
-            en: "Shows Sizu information with a random video and caption"
+            en: "Shows Brishti information with a random video and caption"
         },
         category: "info",
         guide: {
@@ -48,34 +48,30 @@ module.exports = {
 
     langs: {
         en: {
-            info: `╭━━━〔 🎀 SIZU 〕━━━╮
+            info: `╭━━━〔 🌧️ BRISHTI 〕━━━╮
 ┃
-┃ ✦ Name : Sizuka Minamoto 🎀
+┃ ✦ Name : Brishti 🌸
 ┃ ✦ Age : 18
 ┃ ✦ Study : Inter 1st Year
 ┃ ✦ Gender : Female
 ┃ ✦ Relationship : Single 💔
 ┃ ✦ Status : Active ⚡
 ┃ ✦ Type : Messenger Bot 🤖
-┃ ✦ Developer : Ahmed Sumon
+┃ ✦ Owner : Nabil Arman
 ┃
 ╰━━━━━━━━━━━━━━━━━━╯`,
 
-            error: "❌ Sizu video could not be sent."
+            error: "❌ Brishti video could not be sent."
         }
     },
 
-    onStart: async function ({ api, event, message, getLang }) {
-
+    onStart: async function ({ message, getLang }) {
         let filePath = null;
 
         try {
-
-            // Random video
             const videoURL =
                 VIDEOS[Math.floor(Math.random() * VIDEOS.length)];
 
-            // Random English caption
             const caption =
                 CAPTIONS[Math.floor(Math.random() * CAPTIONS.length)];
 
@@ -85,10 +81,9 @@ module.exports = {
 
             filePath = path.join(
                 cacheDir,
-                `sizu_${Date.now()}.mp4`
+                `brishti_${Date.now()}.mp4`
             );
 
-            // Download video
             const response = await axios({
                 method: "GET",
                 url: videoURL,
@@ -103,25 +98,21 @@ module.exports = {
             await new Promise((resolve, reject) => {
                 writer.on("finish", resolve);
                 writer.on("error", reject);
+                response.data.on("error", reject);
             });
 
-            // Send video
             await message.reply({
                 body: `${caption}\n\n${getLang("info")}`,
                 attachment: fs.createReadStream(filePath)
             });
 
         } catch (error) {
-
-            console.error("SIZU ERROR:", error);
+            console.error("BRISHTI ERROR:", error);
 
             try {
                 await message.reply(getLang("error"));
             } catch (e) {}
-
         } finally {
-
-            // Delete downloaded video
             if (filePath) {
                 setTimeout(async () => {
                     try {
