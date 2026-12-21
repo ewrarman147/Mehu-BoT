@@ -5,36 +5,45 @@ const path = require("path");
 module.exports = {
   config: {
     name: "owner",
-    version: "1.3.0",
-    author: "Sumon",
+    version: "1.4.0",
+    author: "Nabil Arman",
     role: 0,
     shortDescription: "Owner information with image",
+    longDescription: "Shows bot owner information with picture",
     category: "Information",
     guide: "{pn}owner"
   },
 
   onStart: async function ({ api, event }) {
+
     const ownerText = `╭─ 👑 Oᴡɴᴇʀ Iɴғᴏ 👑 ─╮
-│ 👤 Nᴀᴍᴇ : ᴀʜᴍᴇᴅ Sᴜᴍᴏɴ 亗
-│ 🧸 Nɪᴄᴋ : Sᴜᴍᴏɴ
-│ 🎂 Aɢᴇ : 19+
+│ 👤 Nᴀᴍᴇ : Nᴀʙɪʟ Aʀᴍᴀɴ
+│ 🧸 Nɪᴄᴋ : Aʀᴍᴀɴ
+│ 🎂 Aɢᴇ : 17
 │ 💘 Rᴇʟᴀᴛɪᴏɴ : Sɪɴɢʟᴇ
-│ 🎓 Pʀᴏғᴇssɪᴏɴ : Job
-│ 📚 Eᴅᴜᴄᴀᴛɪᴏɴ : SSC - 2024
-│ 🏡 Lᴏᴄᴀᴛɪᴏɴ : ᴍʏᴍᴇɴsɪɴɢʜ
+│ 🎓 Pʀᴏғᴇssɪᴏɴ : Sᴛᴜᴅᴇɴᴛ
+│ 📚 Eᴅᴜᴄᴀᴛɪᴏɴ : Cʟᴀss 10
+│ 🏡 Lᴏᴄᴀᴛɪᴏɴ : Cʜɪᴛᴛᴀɢᴏɴɢ
 ├─ 🔗 Cᴏɴᴛᴀᴄᴛ ─╮
-│ 📘 Facebook : fb.com/AhmedSumon8790
-│ 💬 Messenger: m.me/61576385979018
-│ 📞 WhatsApp : wa.me/01615197003
+│ 📘 Facebook : Nabil Arman
+│ 🎵 TikTok : @nabil.arman80
+│ ▶️ YouTube : NabilArman-i3f
 ╰────────────────╯`;
 
     try {
       const cacheDir = path.join(__dirname, "cache");
       const imgPath = path.join(cacheDir, "owner.png");
-      if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
 
-      const imgLink = "https://files.catbox.moe/0o0920.png";
-      const res = await axios.get(imgLink, { responseType: "arraybuffer" });
+      if (!fs.existsSync(cacheDir)) {
+        fs.mkdirSync(cacheDir, { recursive: true });
+      }
+
+      const imgLink = "https://files.catbox.moe/7w72k9.png";
+
+      const res = await axios.get(imgLink, {
+        responseType: "arraybuffer"
+      });
+
       fs.writeFileSync(imgPath, Buffer.from(res.data));
 
       api.sendMessage(
@@ -43,12 +52,21 @@ module.exports = {
           attachment: fs.createReadStream(imgPath)
         },
         event.threadID,
-        () => fs.unlinkSync(imgPath),
+        () => {
+          if (fs.existsSync(imgPath)) {
+            fs.unlinkSync(imgPath);
+          }
+        },
         event.messageID
       );
+
     } catch (e) {
-      // pic na asleo lekha ta jeno ase
-      api.sendMessage(ownerText + "\n\n[Pic load hoy nai, link check kor]", event.threadID, event.messageID);
+      api.sendMessage(
+        ownerText,
+        event.threadID,
+        event.messageID
+      );
+
       console.log("OWNER ERROR:", e.message);
     }
   }
