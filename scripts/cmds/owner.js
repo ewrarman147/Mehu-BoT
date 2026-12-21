@@ -19,10 +19,10 @@ module.exports = {
     const ownerText = `╭─ 👑 Oᴡɴᴇʀ Iɴғᴏ 👑 ─╮
 │ 👤 Nᴀᴍᴇ : Nᴀʙɪʟ Aʀᴍᴀɴ
 │ 🧸 Nɪᴄᴋ : Aʀᴍᴀɴ
-│ 🎂 Aɢᴇ : 17
+│ 🎂 Aɢᴇ : 20
 │ 💘 Rᴇʟᴀᴛɪᴏɴ : Sɪɴɢʟᴇ
 │ 🎓 Pʀᴏғᴇssɪᴏɴ : Sᴛᴜᴅᴇɴᴛ
-│ 📚 Eᴅᴜᴄᴀᴛɪᴏɴ : Cʟᴀss 10
+│ 📚 Eᴅᴜᴄᴀᴛɪᴏɴ : Honours 2nd Year or 3rd Year
 │ 🏡 Lᴏᴄᴀᴛɪᴏɴ : Cʜɪᴛᴛᴀɢᴏɴɢ
 ├─ 🔗 Cᴏɴᴛᴀᴄᴛ ─╮
 │ 📘 Facebook : Nabil Arman
