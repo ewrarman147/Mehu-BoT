@@ -1,8 +1,9 @@
+
 const fs = require("fs-extra");
 const { utils } = global;
 
 const VIDEO_URL = "https://files.catbox.moe/qto4su.gif";
-const OWNER_NAME = "𝐒𝐔𝐌𝐎𝐍";
+const OWNER_NAME = "𝐀𝐑𝐌𝐀𝐍";
 
 // ডাবল মেসেজ আটকানোর জন্য মেমোরি ট্র্যাকার
 const processedMessages = new Set();
@@ -41,7 +42,7 @@ module.exports = {
 	config: {
 		name: "prefix",
 		version: "7.6",
-		author: "Sumon",
+		author: "Arman",
 		countDown: 3,
 		role: 0,
 		description: "CHANGE GROUP OR GLOBAL PREFIX",
@@ -71,7 +72,7 @@ module.exports = {
 				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
 				"✅ ɢʀᴏᴜᴘ ᴘʀᴇꜰɪx ʀᴇꜱᴇᴛ!\n" +
 				"🌐 ᴅᴇꜰᴀᴜʟᴛ: 【 %1 】\n\n" +
-				"⚡ ʙʏ 𝐒𝐔𝐌𝐎𝐍",
+				"⚡ ʙʏ 𝐀𝐑𝐌𝐀𝐍",
 
 			onlyAdmin:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
@@ -86,7 +87,7 @@ module.exports = {
 				"⚙️ ɴᴇᴡ: 【 %1 】\n\n" +
 				"💙 ʀᴇᴀᴄᴛ ᴛᴏ ᴄᴏɴꜰɪʀᴍ\n" +
 				"━━━━━━━━━━━━━━━━━━\n" +
-				"⚡ 𝐒𝐔𝐌𝐎𝐍",
+				"⚡ 𝐀𝐑𝐌𝐀𝐍",
 
 			confirmThisThread:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
@@ -95,7 +96,7 @@ module.exports = {
 				"🔧 ɴᴇᴡ: 【 %1 】\n\n" +
 				"💙 ʀᴇᴀᴄᴛ ᴛᴏ ᴄᴏɴꜰɪʀᴍ\n" +
 				"━━━━━━━━━━━━━━━━━━\n" +
-				"⚡ 𝐒𝐔𝐌𝐎𝐍",
+				"⚡ 𝐀𝐑𝐌𝐀𝐍",
 
 			successGlobal:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
@@ -103,7 +104,7 @@ module.exports = {
 				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
 				"✅ ɴᴇᴡ ᴘʀᴇꜰɪx: 【 %1 】\n" +
 				"🌐 ꜱᴛᴀᴛᴜꜱ: ꜱᴜᴄᴄᴇꜱꜱ\n\n" +
-				"⚡ ʙʏ 𝐒𝐔𝐌𝐎𝐍",
+				"⚡ ʙʏ 𝐀𝐑𝐌𝐀𝐍",
 
 			successThisThread:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
@@ -111,7 +112,7 @@ module.exports = {
 				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
 				"✅ ɴᴇᴡ ᴘʀᴇꜰɪx: 【 %1 】\n" +
 				"💬 ꜱᴛᴀᴛᴜꜱ: ꜱᴜᴄᴄᴇꜱꜱ\n\n" +
-				"⚡ ʙʏ 𝐒𝐔𝐌𝐎𝐍",
+				"⚡ ʙʏ 𝐀𝐑𝐌𝐀𝐍",
 
 			myPrefix:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
