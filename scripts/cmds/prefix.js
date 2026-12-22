@@ -1,9 +1,8 @@
-
 const fs = require("fs-extra");
 const { utils } = global;
 
 const VIDEO_URL = "https://files.catbox.moe/qto4su.gif";
-const OWNER_NAME = "𝐀𝐑𝐌𝐀𝐍";
+const OWNER_NAME = "Arman";
 
 // ডাবল মেসেজ আটকানোর জন্য মেমোরি ট্র্যাকার
 const processedMessages = new Set();
@@ -63,61 +62,61 @@ module.exports = {
 			invalid:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
 				"     ❌ ɪɴᴠᴀʟɪᴅ ᴘʀᴇꜰɪx\n" +
-				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
+				"┗━━━━━━━━━━━━━━━━━━┛\n\n" +
 				"⚠️ ᴍᴀxɪᴍᴜᴍ 𝟭𝟬 ᴄʜᴀʀᴀᴄᴛᴇʀꜱ!",
 
 			reset:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
 				"     ♻️ ᴘʀᴇꜰɪx ʀᴇꜱᴇᴛ\n" +
-				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
+				"┗━━━━━━━━━━━━━━━━━━┛\n\n" +
 				"✅ ɢʀᴏᴜᴘ ᴘʀᴇꜰɪx ʀᴇꜱᴇᴛ!\n" +
 				"🌐 ᴅᴇꜰᴀᴜʟᴛ: 【 %1 】\n\n" +
-				"⚡ ʙʏ 𝐀𝐑𝐌𝐀𝐍",
+				"⚡ ʙʏ Arman",
 
 			onlyAdmin:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
 				"     🚫 ᴀᴄᴄᴇꜱꜱ ᴅᴇɴɪᴇᴅ\n" +
-				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
+				"┗━━━━━━━━━━━━━━━━━━┛\n\n" +
 				"❌ ɢʟᴏʙᴀʟ ᴘʀᴇꜰɪx ɪꜱ ᴀᴅᴍɪɴ ᴏɴʟʏ!",
 
 			confirmGlobal:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
 				"     🌐 ɢʟᴏʙᴀʟ ᴘʀᴇꜰɪx\n" +
-				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
+				"┗━━━━━━━━━━━━━━━━━━┛\n\n" +
 				"⚙️ ɴᴇᴡ: 【 %1 】\n\n" +
 				"💙 ʀᴇᴀᴄᴛ ᴛᴏ ᴄᴏɴꜰɪʀᴍ\n" +
 				"━━━━━━━━━━━━━━━━━━\n" +
-				"⚡ 𝐀𝐑𝐌𝐀𝐍",
+				"⚡ Arman",
 
 			confirmThisThread:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
 				"     💬 ɢʀᴏᴜᴘ ᴘʀᴇꜰɪx\n" +
-				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
+				"┗━━━━━━━━━━━━━━━━━━┛\n\n" +
 				"🔧 ɴᴇᴡ: 【 %1 】\n\n" +
 				"💙 ʀᴇᴀᴄᴛ ᴛᴏ ᴄᴏɴꜰɪʀᴍ\n" +
 				"━━━━━━━━━━━━━━━━━━\n" +
-				"⚡ 𝐀𝐑𝐌𝐀𝐍",
+				"⚡ Arman",
 
 			successGlobal:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
 				"     👑 ɢʟᴏʙᴀʟ ᴜᴘᴅᴀᴛᴇᴅ\n" +
-				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
+				"┗━━━━━━━━━━━━━━━━━━┛\n\n" +
 				"✅ ɴᴇᴡ ᴘʀᴇꜰɪx: 【 %1 】\n" +
 				"🌐 ꜱᴛᴀᴛᴜꜱ: ꜱᴜᴄᴄᴇꜱꜱ\n\n" +
-				"⚡ ʙʏ 𝐀𝐑𝐌𝐀𝐍",
+				"⚡ ʙʏ Arman",
 
 			successThisThread:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
 				"     💎 ɢʀᴏᴜᴘ ᴜᴘᴅᴀᴛᴇᴅ\n" +
-				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
+				"┗━━━━━━━━━━━━━━━━━━┛\n\n" +
 				"✅ ɴᴇᴡ ᴘʀᴇꜰɪx: 【 %1 】\n" +
 				"💬 ꜱᴛᴀᴛᴜꜱ: ꜱᴜᴄᴄᴇꜱꜱ\n\n" +
-				"⚡ ʙʏ 𝐀𝐑𝐌𝐀𝐍",
+				"⚡ ʙʏ Arman",
 
 			myPrefix:
 				"╭━━━━━━━━━━━━━━━━━━╮\n" +
 				"     ✦ ᴘʀᴇꜰɪx ɪɴꜰᴏ ✦\n" +
-				"╰━━━━━━━━━━━━━━━━━━╯\n\n" +
+				"┗━━━━━━━━━━━━━━━━━━┛\n\n" +
 				"🤖 ʙᴏᴛ: %3\n" +
 				"🌐 ɢʟᴏʙᴀʟ ᴘʀᴇꜰɪx: 【 %1 】\n" +
 				"💬 ɢʀᴏᴜᴘ ᴘʀᴇꜰɪx: 【 %2 】\n" +
@@ -144,7 +143,7 @@ module.exports = {
 			processedMessages.add(event.messageID);
 			setTimeout(() => processedMessages.delete(event.messageID), 5000);
 
-			const botName = global.GoatBot.config.nickNameBot || "SIZU";
+			const botName = global.GoatBot.config.nickNameBot || "𝐁𝐫𝐢𝐬𝐭𝐲";
 			const finalBody = getLang(
 				"myPrefix",
 				global.GoatBot.config.prefix,
@@ -228,7 +227,7 @@ module.exports = {
 		processedMessages.add(event.messageID);
 		setTimeout(() => processedMessages.delete(event.messageID), 5000);
 
-		const botName = global.GoatBot.config.nickNameBot || "SIZU";
+		const botName = global.GoatBot.config.nickNameBot || "𝐁𝐫𝐢𝐬𝐭𝐲";
 		const finalBody = getLang(
 			"myPrefix",
 			global.GoatBot.config.prefix,
